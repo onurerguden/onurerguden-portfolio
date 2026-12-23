@@ -79,11 +79,23 @@ describe("bilingual portfolio content", () => {
     fs.writeFileSync(file, JSON.stringify(entries));
     expect(() => validateContent(root)).toThrow("metric context");
   });
-  it("keeps closed source private and does not invent a publication date", () => {
+  it("keeps closed source private", () => {
     expect(getProject("en", "kuyumcum")?.repoUrl).toBeUndefined();
-    expect(sharedFacts.publication.status).toBe("accepted");
-    expect(sharedFacts.publication).not.toHaveProperty("doi");
-    expect(sharedFacts.publication).not.toHaveProperty("date");
+  });
+  it("links the published paper in both versions of the case study", () => {
+    const { publication } = sharedFacts;
+    expect(publication.doi).toBe("10.66160/ijea.1909728");
+    expect(publication.datePublished).toBe("2026-12-21");
+    for (const locale of ["en", "tr"] as const) {
+      const body = getProject(locale, "water-safety")?.body;
+      expect(body).toContain(
+        `[${publication.title}](${publication.sourceUrl})`,
+      );
+      expect(body).toContain(`[DOI ${publication.doi}](${publication.doiUrl})`);
+      expect(body).not.toMatch(
+        /publication is pending|yayımlanması bekleniyor/i,
+      );
+    }
   });
   it("resolves shared measurements in both locales and rejects unknown facts", () => {
     expect(getProject("en", "water-safety")?.body).toContain("26,469");

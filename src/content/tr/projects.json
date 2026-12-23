@@ -12,7 +12,7 @@
     "title": "HealthFactor-AI",
     "searchTitle": "HealthFactor-AI — su güvenliği için ML araştırması",
     "summary": "İzmir’in açık su kalitesi verisi üzerinde iki katmanlı makine öğrenmesi araştırmam: mevcut kirliliğin tespiti ve güvenlik eğiliminin tahmini; gerçek ve sentetik değerlendirme ayrı tutuluyor.",
-    "description": "İzmir açık verisinde iki katmanlı su güvenliği ML araştırmam: kronolojik değerlendirme, sentetik veri sınırları ve kabul edilen IJEA makalesi.",
+    "description": "İzmir açık verisinde iki katmanlı su güvenliği ML araştırmam: kronolojik değerlendirme, sentetik veri sınırları ve IJEA’da yayımlanan makalemiz.",
     "category": "Makine öğrenmesi · araştırma",
     "role": "İki katmanlı çerçeve, veri hattı ve modeller",
     "metricLabel": "76 örnekleme noktasından su kalitesi ölçümü, Ağustos 2025 – Temmuz 2026",

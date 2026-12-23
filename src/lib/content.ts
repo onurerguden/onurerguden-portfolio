@@ -58,6 +58,14 @@ const github = "https://github.com/onurerguden";
 const linkedin = "https://www.linkedin.com/in/onurerguden/";
 const orcid = "0009-0001-3636-483X";
 
+const doi = "10.66160/ijea.1909728";
+const datePublished = "2026-12-21";
+const publicationDate = (locale: string) =>
+  new Intl.DateTimeFormat(locale, {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(new Date(datePublished));
+
 export const sharedFacts = {
   name: "Onur Ergüden",
   email: "onurerguden5@gmail.com",
@@ -97,7 +105,7 @@ export const sharedFacts = {
   },
   publication: {
     title:
-      "Two-layered Artificial Intelligence System to Assess and Forecast the Safety Level of Drinking Water Resources",
+      "Two-layered artificial intelligence system to assess and forecast the safety level of drinking water resources",
     authors: [
       "Onur Ergüden",
       "Cem Başar Ceylani",
@@ -107,12 +115,18 @@ export const sharedFacts = {
       "Diaa Gadelmavla",
       "Mirkan Yusuf Kalkan",
     ],
-    sourceUrl: "https://dergipark.org.tr/en/pub/ijea",
-    journal: "International Journal of Engineering Approaches (IJEA)",
-    status: "accepted" as const,
+    sourceUrl: "https://dergipark.org.tr/en/pub/ijea/article/1909728",
+    doi,
+    doiUrl: `https://doi.org/${doi}`,
+    datePublished,
+    journal: "International Journal of Engineering Approaches",
+    volume: 3,
+    issue: 2,
+    pages: "12–19",
+    status: "published" as const,
     statusLabel: {
-      en: "Accepted · publication pending",
-      tr: "Kabul edildi · yayımlanması bekleniyor",
+      en: `Published · ${publicationDate("en-GB")}`,
+      tr: `Yayımlandı · ${publicationDate("tr-TR")}`,
     },
   },
 } as const;

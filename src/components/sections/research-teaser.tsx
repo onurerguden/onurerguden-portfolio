@@ -5,7 +5,7 @@ import { getResearch } from "@/lib/research";
 import styles from "./research-teaser.module.css";
 
 /**
- * Research on the home page: the approach, the accepted paper beside an
+ * Research on the home page: the approach, the published paper beside an
  * independent study, and the questions I am working on, with the details a
  * page away.
  */
@@ -30,7 +30,7 @@ export default function ResearchTeaser({ locale }: { locale: Locale }) {
           <article className={styles.paper}>
             <p className={styles.status}>{publication.statusLabel[locale]}</p>
             <h3>{publication.title}</h3>
-            <p className={styles.journal}>{publication.journal}</p>
+            <p className={styles.journal}>{research.citation}</p>
             <p className={styles.authors}>
               {publication.authors.map((author, i) => (
                 <span key={author}>
@@ -79,9 +79,11 @@ export default function ResearchTeaser({ locale }: { locale: Locale }) {
             <span aria-hidden="true"> →</span>
           </Link>
           <a href={publication.sourceUrl}>
-            {en
-              ? "Publisher’s accepted-paper listing"
-              : "Yayıncıda kabul edilen makaleler"}
+            {en ? "Read on DergiPark" : "DergiPark’ta oku"}
+            <span aria-hidden="true"> ↗</span>
+          </a>
+          <a href={publication.doiUrl}>
+            DOI {publication.doi}
             <span aria-hidden="true"> ↗</span>
           </a>
         </div>

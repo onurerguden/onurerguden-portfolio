@@ -24,8 +24,8 @@ export async function generateMetadata({
       ? "Applied AI research"
       : "Uygulamalı yapay zekâ araştırması",
     locale === "en"
-      ? "Research by Onur Ergüden, AI engineer: a two-layered AI system for drinking-water safety, accepted by the International Journal of Engineering Approaches."
-      : "Onur Ergüden’in yapay zekâ araştırması: içme suyu güvenliği için iki katmanlı bir sistem, International Journal of Engineering Approaches’ta kabul edildi.",
+      ? "Onur Ergüden’s research on assessing and forecasting drinking-water safety in İzmir with a two-layer AI system, published in IJEA in December 2026."
+      : "Onur Ergüden’in İzmir’de içme suyu güvenliğini değerlendiren ve değişimleri öngören iki katmanlı yapay zekâ araştırması Aralık 2026’da IJEA’da yayımlandı.",
   );
 }
 export default async function ResearchPage({
@@ -57,7 +57,7 @@ export default async function ResearchPage({
       <section className={styles.paper} aria-labelledby="publication-title">
         <p className={styles.status}>{publication.statusLabel[locale]}</p>
         <h2 id="publication-title">{publication.title}</h2>
-        <p className={styles.journal}>{publication.journal}</p>
+        <p className={styles.journal}>{research.citation}</p>
         <p className={styles.authors}>
           {publication.authors.map((author, i) => (
             <span key={author}>
@@ -76,9 +76,11 @@ export default async function ResearchPage({
             <span aria-hidden="true"> →</span>
           </Link>
           <a className={styles.link} href={publication.sourceUrl}>
-            {en
-              ? "Publisher’s accepted-paper listing"
-              : "Yayıncıda kabul edilen makaleler"}
+            {en ? "Read on DergiPark" : "DergiPark’ta oku"}
+            <span aria-hidden="true"> ↗</span>
+          </a>
+          <a className={styles.link} href={publication.doiUrl}>
+            DOI {publication.doi}
             <span aria-hidden="true"> ↗</span>
           </a>
         </p>

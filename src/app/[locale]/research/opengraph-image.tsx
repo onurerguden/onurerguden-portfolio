@@ -31,7 +31,7 @@ export function generateImageMetadata({
   ];
 }
 
-/** Research: the accepted paper and its status. */
+/** Research: the published paper and its status. */
 export default async function Image({
   params,
 }: {
