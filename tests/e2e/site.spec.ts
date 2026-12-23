@@ -90,7 +90,7 @@ test("language switching preserves the case study and research is reachable", as
   await page.locator('#research a[href="/tr/research"]').first().click();
   await expect(page).toHaveURL(/\/tr\/research$/);
   await expect(
-    page.getByText("Kabul edildi", { exact: false }).first(),
+    page.getByText("Yayımlandı · 21 Aralık 2026", { exact: false }).first(),
   ).toBeVisible();
 });
 test("reduced motion keeps the HTML explanation without WebGL", async ({

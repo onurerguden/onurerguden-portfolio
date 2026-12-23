@@ -1,15 +1,17 @@
-import type { Locale } from "./content";
+import { sharedFacts, type Locale } from "./content";
 
 /** Research copy shared by the home teaser and the Research page. */
 export function getResearch(locale: Locale) {
   const en = locale === "en";
+  const { journal, volume, issue, pages } = sharedFacts.publication;
   return {
+    citation: `${journal} (IJEA), ${volume}(${issue}), ${pages}`,
     approach: en
       ? "My interests sit at the intersection of applied machine learning, data science and reliable AI systems. I want to understand how models behave beyond a single evaluation score."
       : "Uygulamalı makine öğrenmesi, veri bilimi ve güvenilir AI sistemleriyle ilgileniyorum. Modellerin davranışını tek bir değerlendirme puanının ötesinde anlamak istiyorum.",
     publicationSummary: en
-      ? "A two-layer approach to current contamination detection and future water-safety trends."
-      : "Mevcut kirliliğin tespiti ve gelecekteki su güvenliği eğilimleri için iki katmanlı yaklaşım.",
+      ? "We used water quality measurements from İzmir to assess current contamination and forecast changes in drinking-water safety."
+      : "İzmir’deki su kalitesi ölçümlerini kullanarak mevcut kirliliği değerlendirdik ve içme suyu güvenliğinin nasıl değişebileceğini tahmin ettik.",
     /**
      * A course project kept apart from the paper: it was never submitted for
      * peer review, so it carries no venue, author list or headline metric.

@@ -131,17 +131,27 @@ describe("structured data", () => {
         .map((name) => ({ "@type": "Person", name })),
     );
     expect(node(research, "ScholarlyArticle")).toMatchObject({
-      creativeWorkStatus: "Accepted",
-      isPartOf: { url: sharedFacts.publication.sourceUrl },
+      creativeWorkStatus: "Published",
+      url: "https://dergipark.org.tr/en/pub/ijea/article/1909728",
+      datePublished: "2026-12-21",
+      identifier: {
+        propertyID: "DOI",
+        value: "10.66160/ijea.1909728",
+        url: "https://doi.org/10.66160/ijea.1909728",
+      },
+      pagination: "12–19",
+      isPartOf: {
+        issueNumber: 2,
+        isPartOf: {
+          volumeNumber: 3,
+          isPartOf: { name: sharedFacts.publication.journal },
+        },
+      },
       // A node in the graph, not a bare address.
       about: {
         "@id": expect.stringMatching(/\/en\/projects\/water-safety#software$/),
       },
     });
-    expect(node(research, "ScholarlyArticle")).not.toHaveProperty(
-      "datePublished",
-    );
-    expect(node(research, "ScholarlyArticle")).not.toHaveProperty("doi");
   });
 
   it("cannot close its script tag", () => {

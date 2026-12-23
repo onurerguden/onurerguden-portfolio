@@ -88,8 +88,8 @@ describe("editorial modification dates", () => {
       expect(node(research, "ScholarlyArticle")).not.toHaveProperty(
         "dateModified",
       );
-      expect(node(research, "ScholarlyArticle")).not.toHaveProperty(
-        "datePublished",
+      expect(node(research, "ScholarlyArticle")?.datePublished).toBe(
+        "2026-12-21",
       );
     }
   });

@@ -30,9 +30,11 @@ drafts live in ignored `work/seo/offsite/`.
   RAG links to Course Intelligence; MCP to GymRap; LangGraph to the verified
   CarbonPilot/experience evidence; products to Kuyumcum and GymRap; evaluation
   to Water Safety and Research.
-- The publisher's accepted-articles list is the approved authority for the
-  paper's authors. Acceptance is not publication; no DOI or publication date is
-  inferred from a portfolio edit. [IJEA publisher](https://dergipark.org.tr/en/pub/ijea).
+- The [IJEA article](https://dergipark.org.tr/en/pub/ijea/article/1909728)
+  and [Crossref record](https://api.crossref.org/works/10.66160/ijea.1909728)
+  confirm the author order, DOI and publication date (21 December 2026).
+  The project uses the 76 sampling points in the methods section. The abstract
+  reports 77.
 - AI Search needs accessible, useful, original evidence. Google's AI features
   require no special AI text file or schema. Maintain the existing Markdown
   outputs for tools without promising retrieval or rankings.

@@ -12,7 +12,7 @@
     "title": "HealthFactor-AI",
     "searchTitle": "HealthFactor-AI — water-safety ML research",
     "summary": "My two-layer machine-learning research on İzmir’s public water-quality data: current contamination detection and safety-trend forecasting, with real and synthetic evaluation kept distinct.",
-    "description": "My two-layer water-safety ML research on İzmir open data: chronological evaluation, synthetic-data limits and an accepted IJEA paper.",
+    "description": "My two-layer water-safety ML research on İzmir open data: chronological evaluation, synthetic-data limits and our paper published in IJEA.",
     "category": "Machine learning · research",
     "role": "Two-layer framework, data pipeline and models",
     "metricLabel": "water-quality measurements from 76 sampling points, August 2025 – July 2026",

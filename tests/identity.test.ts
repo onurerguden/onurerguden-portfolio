@@ -103,7 +103,7 @@ describe("public bilingual identity", () => {
     expect(llmsFull()).toContain(getAbout("en").paragraphs[0]);
   });
 
-  it("keeps the publisher's full author names and order without implying publication", () => {
+  it("keeps the publisher's full author names and order with the publication date", () => {
     expect(sharedFacts.publication.authors).toEqual([
       "Onur Ergüden",
       "Cem Başar Ceylani",
@@ -113,9 +113,10 @@ describe("public bilingual identity", () => {
       "Diaa Gadelmavla",
       "Mirkan Yusuf Kalkan",
     ]);
-    expect(sharedFacts.publication.status).toBe("accepted");
-    expect(sharedFacts.publication.statusLabel.en).toBe(
-      "Accepted · publication pending",
-    );
+    expect(sharedFacts.publication.status).toBe("published");
+    expect(sharedFacts.publication.statusLabel).toEqual({
+      en: "Published · 21 December 2026",
+      tr: "Yayımlandı · 21 Aralık 2026",
+    });
   });
 });

@@ -54,6 +54,12 @@ for (const locale of ["en", "tr"] as const) {
               `article a[href="${sharedFacts.publication.sourceUrl}"]`,
             ),
           ).toBeVisible();
+          const doi = noJs.locator(
+            `article a[href="${sharedFacts.publication.doiUrl}"]`,
+          );
+          await expect(doi).toBeVisible();
+          await doi.focus();
+          await expect(doi).toBeFocused();
           await expect(
             noJs.locator(`article a[href="/${locale}/research"]`),
           ).toBeVisible();

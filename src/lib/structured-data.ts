@@ -342,7 +342,7 @@ export function postStructuredData(locale: Locale, post: Post) {
   );
 }
 
-/** The accepted paper, credited to every author in the order published. */
+/** The published paper, credited to every author in the order published. */
 export function researchStructuredData(locale: Locale) {
   const { origin, person } = ids();
   const name = locale === "en" ? "Research" : "Araştırma";
@@ -353,11 +353,24 @@ export function researchStructuredData(locale: Locale) {
     headline: publication.title,
     name: publication.title,
     inLanguage: "en",
-    creativeWorkStatus: "Accepted",
+    creativeWorkStatus: "Published",
+    url: publication.sourceUrl,
+    datePublished: publication.datePublished,
+    identifier: {
+      "@type": "PropertyValue",
+      propertyID: "DOI",
+      value: publication.doi,
+      url: publication.doiUrl,
+    },
+    pagination: publication.pages,
     isPartOf: {
-      "@type": "Periodical",
-      name: publication.journal,
-      url: publication.sourceUrl,
+      "@type": "PublicationIssue",
+      issueNumber: publication.issue,
+      isPartOf: {
+        "@type": "PublicationVolume",
+        volumeNumber: publication.volume,
+        isPartOf: { "@type": "Periodical", name: publication.journal },
+      },
     },
     author: publication.authors.map((author) =>
       author === sharedFacts.name

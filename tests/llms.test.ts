@@ -59,6 +59,8 @@ describe("llms.txt", () => {
       expect(full).toContain(text);
     expect(full).toContain(sharedFacts.publication.authors.join(", "));
     expect(full).toContain(sharedFacts.publication.sourceUrl);
+    expect(full).toContain(sharedFacts.publication.doiUrl);
+    expect(llmsIndex()).toContain(sharedFacts.publication.doiUrl);
     expect(full).toContain("LangGraph in CarbonPilot:");
     expect(full).toContain("/en/projects/carbonpilot");
   });

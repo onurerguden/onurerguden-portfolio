@@ -255,7 +255,7 @@ test("research, education and the name read before any 3D", async ({
   ).toHaveCount(1);
   const research = page.locator("#research");
   await expect(
-    research.getByText("Accepted · publication pending"),
+    research.getByText("Published · 21 December 2026"),
   ).toBeVisible();
   await expect(research.locator("ol li")).toHaveCount(3);
   await expect(
