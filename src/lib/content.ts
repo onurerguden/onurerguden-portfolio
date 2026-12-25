@@ -80,6 +80,10 @@ export const sharedFacts = {
   profiles: [
     { name: "GitHub", url: github },
     { name: "LinkedIn", url: linkedin },
+    {
+      name: "Google Scholar",
+      url: "https://scholar.google.com/citations?user=R-zan3cAAAAJ",
+    },
     { name: "ORCID", url: `https://orcid.org/${orcid}` },
     { name: "Hugging Face", url: "https://huggingface.co/onurerguden" },
     { name: "DergiPark", url: "https://dergipark.org.tr/en/pub/@onur-erguden" },

@@ -133,3 +133,21 @@ test("the first load stays within its byte budget", async ({
   for (const [type, limit] of Object.entries(budget.firstLoad))
     expect(sizes[type], type).toBeLessThanOrEqual(limit);
 });
+
+test("both research pages link to my Google Scholar profile", async ({
+  page,
+}) => {
+  for (const locale of ["en", "tr"]) {
+    await page.goto(`/${locale}/research`);
+    const scholar = page.getByRole("link", {
+      name: "Google Scholar",
+      exact: true,
+    });
+    await expect(scholar).toBeVisible();
+    await expect(scholar).toHaveAttribute(
+      "href",
+      "https://scholar.google.com/citations?user=R-zan3cAAAAJ",
+    );
+    await expect(scholar).toHaveAttribute("rel", /\bme\b/);
+  }
+});
