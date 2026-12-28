@@ -519,7 +519,8 @@ export function logoShapes(path: string) {
     .flatMap((item) => item.toShapes())
     .map((shape) => {
       const resampled = new Shape(points(shape));
-      resampled.holes = shape.holes.map((hole) => new Path(points(hole)));
+      for (const hole of shape.holes)
+        resampled.holes.push(new Path(points(hole)));
       return resampled;
     });
 }
