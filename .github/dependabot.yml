@@ -17,6 +17,7 @@ updates:
       three:
         patterns: ["three", "@types/three"]
       minor-and-patch:
+        exclude-patterns: ["three", "@types/three"]
         update-types: [minor, patch]
     ignore:
       # Types follow the Node major in package.json engines and CI, so they
