@@ -11,9 +11,11 @@ import {
 } from "./helpers";
 
 test("opening portrait stays sharp until scroll and returns on reverse", async ({
+  isMobile,
   page,
   browserName,
 }) => {
+  test.skip(isMobile, touchStatic);
   test.skip(browserName === "webkit", "Headless WebKit lacks reliable WebGL2.");
   await page.goto("/tr");
   await expect(page.locator("[data-ready]")).toHaveAttribute(
@@ -571,9 +573,11 @@ test("portrait screen uses scene depth instead of a CSS cutout", async ({
 });
 
 test("home keeps desk interactions available and exits promptly after the full view", async ({
+  isMobile,
   page,
   browserName,
 }) => {
+  test.skip(isMobile, touchStatic);
   test.skip(
     browserName === "webkit",
     "WebGL2 is covered in Chromium; WebKit covers the static alternative.",
@@ -810,6 +814,7 @@ test("journey bar hides after travel and returns at the top edge", async ({
 test("changing the motion preference restores the journey without reloading", async ({
   page,
   browserName,
+  isMobile,
 }) => {
   test.skip(browserName === "webkit", "Headless WebKit lacks reliable WebGL2.");
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -818,6 +823,15 @@ test("changing the motion preference restores the journey without reloading", as
   await page.waitForLoadState("networkidle");
   await expect(page.locator("canvas")).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  if (isMobile) {
+    await expect(page.locator("section[data-static]")).toHaveAttribute(
+      "data-static",
+      "true",
+    );
+    await expect(journeyCanvas(page)).toHaveCount(0);
+    await expect(page.locator("#services")).toBeVisible();
+    return;
+  }
   await expect(page.locator("[data-ready]")).toHaveAttribute(
     "data-ready",
     "true",
@@ -941,7 +955,9 @@ for (const id of ["services", "experience"])
 test("keyboard focus and the step buttons bring monitor content into view", async ({
   page,
   browserName,
+  isMobile,
 }) => {
+  test.skip(isMobile, touchStatic);
   test.skip(browserName === "webkit", "Headless WebKit lacks reliable WebGL2.");
   await page.goto("/en/lab/desk/journey");
   await expect(page.locator("[data-ready]")).toHaveAttribute(

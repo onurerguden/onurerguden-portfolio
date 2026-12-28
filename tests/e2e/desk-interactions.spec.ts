@@ -22,6 +22,7 @@ for (const locale of ["en", "tr"] as const) {
     test(`${locale}: ${journey ? "journey" : "review"} desk actions and keyboard access`, async ({
       page,
       browserName,
+      isMobile,
     }) => {
       test.setTimeout(90000);
       test.skip(
@@ -29,6 +30,15 @@ for (const locale of ["en", "tr"] as const) {
         "Headless WebKit has no reliable WebGL2; existing static fallback tests cover it.",
       );
       await page.goto(`/${locale}/lab/desk${journey ? "/journey" : ""}`);
+      if (journey && isMobile) {
+        await expect(page.locator("section[data-static]")).toHaveAttribute(
+          "data-static",
+          "true",
+        );
+        await expect(journeyCanvas(page)).toHaveCount(0);
+        await expect(page.locator("[data-desk-toggle]")).toHaveCount(0);
+        return;
+      }
       if (!journey)
         await page
           .getByRole("button", {
