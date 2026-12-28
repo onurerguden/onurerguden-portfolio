@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import {
   forceSectionScenes,
   stageCanvas,
@@ -16,13 +16,24 @@ test.describe("About objects", () => {
   test.setTimeout(120000);
   test.beforeEach(({ page }) => forceSectionScenes(page));
 
+  // The curtain changes About's scroll margin during hydration. Jumping
+  // earlier can leave the scene warming up behind a fully closed desk.
+  async function reachVisibleAbout(page: Page) {
+    await expect(page.locator("[data-journey-curtain]")).toHaveAttribute(
+      "data-journey-curtain",
+      "on",
+      { timeout: ci(20000) },
+    );
+    await reach(page, "about");
+  }
+
   test("mount only near the section, stay in budget and leave when far", async ({
     page,
   }) => {
     await page.goto("/en");
     const canvas = stageCanvas(page, "about");
     await expect(canvas).toHaveCount(0);
-    await reach(page, "about");
+    await reachVisibleAbout(page);
     await expect(canvas).toHaveCount(1, { timeout: ci(20000) });
     await expect(canvas).toHaveAttribute("aria-hidden", "true");
     await expect
@@ -91,7 +102,7 @@ test.describe("About objects", () => {
     page,
   }) => {
     await page.goto("/en");
-    await reach(page, "about");
+    await reachVisibleAbout(page);
     const canvas = stageCanvas(page, "about");
     await expect
       .poll(
