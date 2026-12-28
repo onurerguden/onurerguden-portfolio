@@ -1,5 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
+  CubeCamera,
+  Scene,
+  WebGLCubeRenderTarget,
   CubeReflectionMapping,
   DataUtils,
   HalfFloatType,
@@ -9,6 +12,7 @@ import {
   type WebGLRenderer,
 } from "three";
 import {
+  linkStudio,
   studioLength,
   studioTexture,
   toHalves,
@@ -77,36 +81,24 @@ describe("the shared studio environment", () => {
     expect(faces[5].mipmaps[5].data.length).toBe(8 * 8 * 4);
   });
 
-  it("still finds the generator internals it links early", () => {
-    // studio.ts reads these to link the PMREM programs in the background; a
-    // three upgrade that renames them would quietly lose that.
-    const generator = new PMREMGenerator({} as WebGLRenderer) as unknown as {
-      _setSize: (size: number) => void;
-      _allocateTarget: () => {
-        width: number;
-        texture: { mipmaps: unknown[] };
-      };
-      _getSourceTarget: () => unknown;
-      _applyPMREM: (target: unknown) => void;
-      _renderCube: unknown;
-      _boxMesh: { geometry: unknown };
-      _cubeCamera: { children: unknown[] };
-      _ggxMaterial: unknown;
-      _integrationMaterial: unknown;
-      compileCubemapShader: unknown;
+  it("links the capture and all three PMREM programs before drawing", async () => {
+    const cube = new WebGLCubeRenderTarget(128);
+    const camera = new CubeCamera(0.1, 1000, cube);
+    const gl = {
+      getRenderTarget: () => null,
+      setRenderTarget: vi.fn(),
+      compile: vi.fn(),
+      compileAsync: vi.fn(async () => {}),
     };
-    generator._setSize(128);
-    const target = generator._allocateTarget();
-    // Smaller sizes are raised to 256, which leaves six levels.
-    expect(target.width).toBe(256);
-    expect(target.texture.mipmaps).toHaveLength(6);
-    generator._getSourceTarget();
-    generator._renderCube = () => {};
-    generator._applyPMREM(target);
-    expect(generator._ggxMaterial).toBeTruthy();
-    expect(generator._integrationMaterial).toBeTruthy();
-    expect(generator._boxMesh.geometry).toBeTruthy();
-    expect(generator._cubeCamera.children).toHaveLength(6);
-    expect(typeof generator.compileCubemapShader).toBe("function");
+    const renderer = gl as unknown as WebGLRenderer;
+    const generator = new PMREMGenerator(renderer);
+    const target = await linkStudio(renderer, new Scene(), camera, generator);
+    expect(target?.width).toBe(256);
+    expect(target?.texture.mipmaps).toHaveLength(6);
+    expect(gl.compileAsync).toHaveBeenCalledTimes(4);
+    expect(gl.setRenderTarget).toHaveBeenLastCalledWith(null);
+    target?.dispose();
+    generator.dispose();
+    cube.dispose();
   });
 });

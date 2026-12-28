@@ -106,7 +106,7 @@ export const studioLength = (size: number, levels: number) => {
 
 /**
  * The copy as a cube texture three samples exactly as it did the original.
- * three (0.187) takes a texture marked as a PMREM as it is, reading its
+ * three (0.188) takes a texture marked as a PMREM as it is, reading its
  * roughness from the mip levels; the compressed cube texture is the one
  * that carries its own chain for every face. The format is plain RGBA,
  * which that upload path accepts though the constructor's types do not.
@@ -145,16 +145,18 @@ export function studioTexture({ data, size, levels }: StudioPixels) {
   return texture;
 }
 
-/** Fields of three's PMREMGenerator (0.187) that link its programs early. */
+/** Fields of three's PMREMGenerator (0.188) that link its programs early. */
 type GeneratorInternals = {
   _setSize?: (size: number) => void;
   _allocateTarget?: () => WebGLCubeRenderTarget;
   _getSourceTarget?: () => WebGLCubeRenderTarget;
   _applyPMREM?: (target: WebGLCubeRenderTarget) => void;
-  _renderCube?: (...args: unknown[]) => void;
-  _boxMesh?: Mesh;
-  _cubeCamera?: CubeCamera;
-  _cubemapMaterial?: Material | null;
+  _cubeMapGenerator?: {
+    render?: (...args: unknown[]) => void;
+    _boxMesh?: Mesh;
+    _cubeCamera?: CubeCamera;
+    _cubemapMaterial?: Material | null;
+  };
   _ggxMaterial?: Material | null;
   _integrationMaterial?: Material | null;
 };
@@ -239,7 +241,7 @@ async function makeStudio(gl: WebGLRenderer, cancelled: () => boolean) {
  * this runs that step once with drawing switched off: the materials then
  * exist, with nothing drawn, and the real filtering reuses them.
  */
-async function linkStudio(
+export async function linkStudio(
   gl: WebGLRenderer,
   studio: Scene,
   camera: CubeCamera,
@@ -250,6 +252,7 @@ async function linkStudio(
   const linking: Promise<unknown>[] = [];
   let target: WebGLCubeRenderTarget | undefined;
   try {
+    if (!(camera.renderTarget instanceof WebGLCubeRenderTarget)) return;
     gl.setRenderTarget(camera.renderTarget);
     // The cube's six cameras differ only in where they look.
     linking.push(gl.compileAsync(studio, camera.children[0] as Camera));
@@ -258,40 +261,41 @@ async function linkStudio(
       _allocateTarget,
       _getSourceTarget,
       _applyPMREM,
-      _renderCube,
-      _boxMesh,
-      _cubeCamera,
+      _cubeMapGenerator: cubeMap,
     } = internals;
     if (
       typeof _setSize === "function" &&
       typeof _allocateTarget === "function" &&
       typeof _getSourceTarget === "function" &&
       typeof _applyPMREM === "function" &&
-      typeof _renderCube === "function" &&
-      _boxMesh &&
-      _cubeCamera
+      typeof cubeMap?.render === "function" &&
+      cubeMap._boxMesh &&
+      cubeMap._cubeCamera
     ) {
       _setSize.call(generator, cubeSize);
       target = _allocateTarget.call(generator);
       _getSourceTarget.call(generator);
-      internals._renderCube = () => {};
+      cubeMap.render = () => {};
       try {
         _applyPMREM.call(generator, target);
       } finally {
         // Back to the prototype's.
-        delete internals._renderCube;
+        delete cubeMap.render;
       }
       generator.compileCubemapShader();
       gl.setRenderTarget(target);
-      const view = _cubeCamera.children[0] as Camera;
+      const view = cubeMap._cubeCamera.children[0] as Camera;
       for (const material of [
-        internals._cubemapMaterial,
+        cubeMap._cubemapMaterial,
         internals._ggxMaterial,
         internals._integrationMaterial,
       ])
         if (material)
           linking.push(
-            gl.compileAsync(new Mesh(_boxMesh.geometry, material), view),
+            gl.compileAsync(
+              new Mesh(cubeMap._boxMesh.geometry, material),
+              view,
+            ),
           );
     }
   } finally {

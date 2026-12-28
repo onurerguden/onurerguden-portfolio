@@ -33,7 +33,9 @@ export default function ExplorerMore({
       className={styles.more}
       aria-expanded={open}
       aria-controls={list}
-      onClick={() => {
+      onClick={(event) => {
+        // WebKit can activate a button without focusing it on touch.
+        event.currentTarget.focus({ preventScroll: true });
         // Closing from the end of the long list would leave the reader in
         // the space below it; keep the button, and its focus, in view.
         if (open)

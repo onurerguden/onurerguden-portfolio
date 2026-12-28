@@ -238,9 +238,11 @@ test("past the opening, the hint plays again when the visitor stops scrolling, o
 });
 
 test("desk controls stay out of sight until keyboard focus reaches them", async ({
+  isMobile,
   page,
   browserName,
 }) => {
+  test.skip(isMobile, touchStatic);
   test.skip(
     browserName === "webkit",
     "WebGL2 is covered in Chromium; WebKit covers the static alternative.",

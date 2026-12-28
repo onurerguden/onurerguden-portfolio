@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import {
+  touchStatic,
   forceSectionScenes,
   go,
   journeyCanvas,
@@ -40,7 +41,11 @@ test.describe("the MacBook's balls", () => {
   test.setTimeout(150000);
   test.beforeEach(({ page }) => forceSectionScenes(page));
 
-  test("drop onto the hill, settle and stop rendering", async ({ page }) => {
+  test("drop onto the hill, settle and stop rendering", async ({
+    isMobile,
+    page,
+  }) => {
+    test.skip(isMobile, touchStatic);
     await page.goto("/en/lab/desk/journey");
     await ready(page);
     const s = await story(page);
@@ -64,8 +69,10 @@ test.describe("the MacBook's balls", () => {
   });
 
   test("the Explorer throws the balls out and they rain again on the way back", async ({
+    isMobile,
     page,
   }) => {
+    test.skip(isMobile, touchStatic);
     await page.goto("/en/lab/desk/journey");
     await ready(page);
     const s = await story(page);
@@ -108,11 +115,12 @@ test.describe("the MacBook's balls", () => {
     await expect(balloon).toHaveCount(0);
   });
 
-  test("on a phone the MacBook takes over the view", async ({
+  test("in a narrow desktop window the MacBook takes over the view", async ({
     page,
     isMobile,
   }) => {
-    test.skip(!isMobile, "Only a phone-sized MacBook dives.");
+    test.skip(isMobile, touchStatic);
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/en/lab/desk/journey");
     await ready(page);
     const s = await story(page);
@@ -210,8 +218,10 @@ test.describe("the MacBook's balls", () => {
   });
 
   test("native controls move a chosen ball and pause disables movement", async ({
+    isMobile,
     page,
   }) => {
+    test.skip(isMobile, touchStatic);
     await page.goto("/tr/lab/desk/journey");
     await ready(page);
     await go(page, (await story(page)).chapters.stack + 0.2);
